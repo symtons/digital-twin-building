@@ -1,0 +1,144 @@
+# ============================================
+# DIGITAL TWIN PROJECT - .gitignore
+# Files and folders to exclude from Git
+# ============================================
+
+# ==================== PYTHON ====================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# ==================== DATA FILES ====================
+# DO NOT upload large datasets to GitHub (GitHub has 100MB file limit)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+
+# Allow small sample data (optional - uncomment if you have small samples)
+# !data/raw/sample_*.csv
+
+# Keep the folders but not the contents
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ==================== MODEL FILES ====================
+# KEEPING MODELS - But be careful of file size!
+# GitHub has 100MB limit per file
+# If models are >100MB, use Git LFS or don't commit them
+
+# Uncomment lines below if you want to exclude large model files:
+# models/*.h5
+# models/*.pt
+
+# Keep the folder
+!models/.gitkeep
+
+# ==================== LOGS ====================
+logs/*.log
+logs/*.txt
+*.log
+
+# Keep the folder
+!logs/.gitkeep
+
+# ==================== MLFLOW ====================
+mlruns/
+mlartifacts/
+
+# ==================== JUPYTER NOTEBOOKS ====================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ==================== SENSITIVE CREDENTIALS ====================
+# ⚠️ BE VERY CAREFUL - These should NEVER be public!
+# Remove these lines if you understand the security risks
+
+# Environment variables with secrets
+.env
+.env.local
+
+# Kaggle API credentials - ONLY commit if private repo
+# ⚠️ WARNING: If your repo is PUBLIC, keep this line uncommented!
+kaggle.json
+
+# AWS, GCP, Azure credentials
+*.pem
+*.key
+*-key.json
+credentials.json
+service-account.json
+
+# Database credentials
+database.yml
+secrets.yml
+
+# ==================== IDE & EDITORS ====================
+# VS Code
+.vscode/
+.history/
+
+# PyCharm
+.idea/
+
+# Jupyter
+.jupyter/
+
+# ==================== OS FILES ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ==================== TEMPORARY FILES ====================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ==================== PLOTS ====================
+# Keeping plots for portfolio showcase
+# Uncomment line below if you want to exclude them:
+# plots/*.png
+
+# Keep the folder
+!plots/.gitkeep
+
+# ==================== TESTING ====================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ==================== BUILD & DISTRIBUTION ====================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==================== STREAMLIT ====================
+# Streamlit secrets - these should NOT be public
+.streamlit/secrets.toml
+
+# ==================== MISC ====================
+*.bak
+*.orig
