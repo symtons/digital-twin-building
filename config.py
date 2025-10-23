@@ -117,7 +117,8 @@ LIGHTGBM_PARAMS = {
 MLFLOW_EXPERIMENT_NAME = 'building-energy-prediction'
 
 # MLflow tracking URI (local by default)
-MLFLOW_TRACKING_URI = str(BASE_DIR / 'mlruns')
+# MLflow tracking URI (file:// format for Windows)
+MLFLOW_TRACKING_URI = f"file:///{str(BASE_DIR / 'mlruns').replace(chr(92), '/')}"
 
 # ==================== CARBON FOOTPRINT ====================
 
