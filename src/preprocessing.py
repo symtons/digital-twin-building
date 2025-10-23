@@ -364,7 +364,7 @@ class DataPreprocessor:
         # Fit and transform
         df[cols_to_scale] = self.scaler.fit_transform(df[cols_to_scale])
         
-        self.feature_columns = cols_to_scale
+        # DON'T set self.feature_columns here - it will be set in split_data()
         
         logger.info(f"   ✅ Scaled {len(cols_to_scale)} features")
         return df
@@ -399,10 +399,17 @@ class DataPreprocessor:
         logger.info(f"   Val:   {len(val_df):,} ({config.VAL_RATIO*100}%)")
         logger.info(f"   Test:  {len(test_df):,} ({config.TEST_RATIO*100}%)")
         
-        # Separate features and target
+        # CRITICAL: Define feature columns BEFORE separating X and y
+        # This ensures we save the EXACT columns needed for prediction later
         feature_cols = [col for col in df.columns if col not in 
                        ['timestamp', target_col, 'building_id']]
         
+        # Save feature columns NOW (before any further processing)
+        self.feature_columns = feature_cols
+        
+        logger.info(f"   ✅ Feature columns saved: {len(feature_cols)}")
+        
+        # Separate features and target
         X_train = train_df[feature_cols]
         X_val = val_df[feature_cols]
         X_test = test_df[feature_cols]
@@ -410,8 +417,6 @@ class DataPreprocessor:
         y_train = train_df[target_col]
         y_val = val_df[target_col]
         y_test = test_df[target_col]
-        
-        logger.info(f"   ✅ Features: {len(feature_cols)}")
         
         return X_train, X_val, X_test, y_train, y_val, y_test
     
@@ -444,6 +449,7 @@ class DataPreprocessor:
         
         logger.info(f"   ✅ Saved scaler: {config.SCALER_FILE}")
         logger.info(f"   ✅ Saved feature list: {config.FEATURE_COLS_FILE}")
+        logger.info(f"   📊 Total features: {len(self.feature_columns)}")
     
     def preprocess_pipeline(self, buildings_df, weather_df, energy_df):
         """
@@ -491,7 +497,7 @@ class DataPreprocessor:
         # Step 8: Scale features
         df = self.scale_features(df)
         
-        # Step 9: Split data
+        # Step 9: Split data (THIS saves feature_columns correctly)
         X_train, X_val, X_test, y_train, y_val, y_test = self.split_data(df)
         
         # Step 10: Save processed data
@@ -536,6 +542,10 @@ if __name__ == "__main__":
     print(f"   Train set: {X_train.shape}")
     print(f"   Val set: {X_val.shape}")
     print(f"   Test set: {X_test.shape}")
-    print(f"   Features: {X_train.shape[1]}")
+    print(f"   Total features: {X_train.shape[1]}")
+    print(f"   Feature columns saved: {len(preprocessor.feature_columns)}")
     
-    print("\n✅ Preprocessing pipeline test complete!")
+    print("\n✅ Preprocessing pipeline complete!")
+    print(f"\n💾 Files saved to:")
+    print(f"   {config.PROCESSED_DATA_DIR}")
+    print(f"   {config.MODELS_DIR}")

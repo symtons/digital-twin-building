@@ -1,6 +1,6 @@
 """
-Configuration File for Digital Twin Building Performance Project
-Centralizes all settings, paths, and parameters
+Configuration file for Digital Twin Building Performance Project
+Contains all paths, parameters, and settings
 """
 
 import os
@@ -37,10 +37,10 @@ DATASET_FILES = {
 
 # ==================== DATA PROCESSING SETTINGS ====================
 
-# Sampling for faster development (set to None for full dataset)
-SAMPLE_BUILDINGS = 100          # Use 100 buildings for quick testing
-SAMPLE_FRACTION = 0.1           # Use 10% of data for development
-USE_FULL_DATA = False           # Set to True for final training
+# FULL DATASET MODE - Set to True for production training
+SAMPLE_BUILDINGS = None         # None = use ALL buildings (1,449)
+SAMPLE_FRACTION = 1.0           # 1.0 = use 100% of data
+USE_FULL_DATA = True            # True = full dataset mode
 
 # Date range
 TRAIN_START_DATE = '2016-01-01'
@@ -98,7 +98,7 @@ XGBOOST_PARAMS = {
     'verbosity': 1
 }
 
-# LightGBM parameters
+# LightGBM parameters (if installed)
 LIGHTGBM_PARAMS = {
     'n_estimators': 100,
     'max_depth': 8,
@@ -117,8 +117,7 @@ LIGHTGBM_PARAMS = {
 MLFLOW_EXPERIMENT_NAME = 'building-energy-prediction'
 
 # MLflow tracking URI (local by default)
-# MLflow tracking URI (file:// format for Windows)
-MLFLOW_TRACKING_URI = f"file:///{str(BASE_DIR / 'mlruns').replace(chr(92), '/')}"
+MLFLOW_TRACKING_URI = "./mlruns"
 
 # ==================== CARBON FOOTPRINT ====================
 
@@ -174,3 +173,16 @@ FEATURE_COLS_FILE = MODELS_DIR / 'feature_columns.pkl'
 print(f"📊 Data directory: {DATA_DIR}")
 print(f"🤖 Models directory: {MODELS_DIR}")
 print(f"📈 Plots directory: {PLOTS_DIR}")
+
+# ==================== MODE INFORMATION ====================
+
+if USE_FULL_DATA:
+    print("\n🚀 FULL DATASET MODE ENABLED")
+    print(f"   Buildings: ALL ({SAMPLE_BUILDINGS or 'all'})")
+    print(f"   Data fraction: {SAMPLE_FRACTION*100:.0f}%")
+    print(f"   ⚠️  Processing will take 30-60 minutes")
+else:
+    print("\n⚡ SAMPLE MODE ENABLED")
+    print(f"   Buildings: {SAMPLE_BUILDINGS}")
+    print(f"   Data fraction: {SAMPLE_FRACTION*100:.0f}%")
+    print(f"   ⚡ Fast processing for development")
