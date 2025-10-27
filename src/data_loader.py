@@ -345,5 +345,5 @@ if __name__ == "__main__":
         print("\n✅ Data loader test complete!")
         
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"❌ Error: {e}") 
         sys.exit(1)
